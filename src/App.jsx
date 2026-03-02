@@ -56,6 +56,23 @@ export default function App() {
 
   const update = (key, value) => setConfig(prev => ({ ...prev, [key]: value }))
 
+  const fillTestData = () => {
+    setConfig({
+      text: 'Start Your Free Trial',
+      url: 'https://www.dreamhost.com/hosting/shared/',
+      bgColor: '#0073EC',
+      textColor: '#ffffff',
+      borderRadius: 8,
+      paddingV: 16,
+      paddingH: 36,
+      fontSize: 18,
+      fontFamily: 'Arial, Helvetica, sans-serif',
+      bold: true,
+      borderColor: '',
+      align: 'center',
+    })
+  }
+
   const html = generateButtonHTML(config)
 
   const applyPreset = (preset) => {
@@ -94,6 +111,16 @@ export default function App() {
           <div className="inline-flex items-center px-4 py-2 border border-turtle text-turtle rounded-full text-sm font-medium mb-6">Free Tool</div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Email CTA Button Generator</h1>
           <p className="text-cloudy text-lg max-w-2xl mx-auto">Create bulletproof HTML email buttons that work in every client — including Outlook. Copy-paste ready with VML fallback.</p>
+        </div>
+
+        <div className="flex justify-end mb-4">
+          <button
+            type="button"
+            onClick={fillTestData}
+            className="px-3 py-1.5 text-xs font-mono bg-prince/20 text-prince border border-prince/30 rounded hover:bg-prince/30 transition-colors focus:outline-none focus:ring-2 focus:ring-prince focus:ring-offset-2 focus:ring-offset-abyss"
+          >
+            Fill Test Data
+          </button>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6">
