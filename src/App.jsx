@@ -98,7 +98,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-abyss bg-glow bg-grid">
-      <div className="max-w-6xl mx-auto px-4 py-12 animate-fadeIn">
+      <div className="max-w-[1600px] mx-auto px-4 py-12 animate-fadeIn">
         <nav className="mb-8 text-sm text-galactic">
           <a href="https://seo-tools-tau.vercel.app/" className="text-azure hover:text-white transition-colors">Free Tools</a>
           <span className="mx-2 text-metal">/</span>
@@ -130,8 +130,8 @@ export default function App() {
             <div className="card-gradient border border-metal/20 rounded-2xl p-5">
               <h2 className="text-sm font-semibold text-cloudy mb-3">Quick Presets</h2>
               <div className="grid grid-cols-3 gap-2">
-                {PRESETS.map((p) => (
-                  <button key={p.name} onClick={() => applyPreset(p)} className="text-left p-2.5 rounded-lg border border-metal/20 hover:border-azure/40 transition-colors">
+                {PRESETS.map((p, index) => (
+                  <button key={p.name} onClick={() => applyPreset(p)} className="text-left p-2.5 rounded-lg border border-metal/20 hover:border-azure/40 transition-colors hover-lift animate-slideUp" style={{ animationDelay: `${index * 0.08}s` }}>
                     <div className="text-center mb-2">
                       <span className="inline-block px-3 py-1 rounded text-xs font-medium" style={{ background: p.bg, color: p.color, borderRadius: `${p.radius}px`, border: p.border ? `1px solid ${p.border}` : 'none' }}>{p.text}</span>
                     </div>
@@ -271,8 +271,8 @@ export default function App() {
                   {[
                     ['Gmail', true], ['Outlook (VML)', true], ['Apple Mail', true], ['Yahoo Mail', true],
                     ['Outlook.com', true], ['Thunderbird', true], ['Samsung Mail', true], ['AOL Mail', true],
-                  ].map(([client, supported]) => (
-                    <div key={client} className="flex items-center gap-1.5">
+                  ].map(([client, supported], index) => (
+                    <div key={client} className="flex items-center gap-1.5 animate-slideUp" style={{ animationDelay: `${index * 0.08}s` }}>
                       <span className={supported ? 'text-turtle' : 'text-coral'}>{supported ? '✓' : '✗'}</span>
                       <span className="text-galactic">{client}</span>
                     </div>
@@ -291,7 +291,7 @@ export default function App() {
       </div>
 
       <footer className="border-t border-metal/30 mt-16">
-        <div className="max-w-6xl mx-auto px-4 py-6 text-center text-sm text-galactic">
+        <div className="max-w-[1600px] mx-auto px-4 py-6 text-center text-sm text-galactic">
           Free marketing tools by <a href="https://www.dreamhost.com" target="_blank" rel="noopener" className="text-azure hover:text-white transition-colors">DreamHost</a>
         </div>
       </footer>
